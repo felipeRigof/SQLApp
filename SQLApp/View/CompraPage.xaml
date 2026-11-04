@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.View.CompraPage"
+             Title="Compra">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="10">
+
+            <Label Text="Código da compra:" />
+            <Entry x:Name="txCodigo" IsReadOnly="True" Placeholder="Gerado automaticamente" />
+
+            <Label Text="Cliente:" />
+            <Picker x:Name="pkCliente" Title="Selecione o cliente"
+                    ItemDisplayBinding="{Binding Nome}" />
+
+            <Label Text="Produto:" />
+            <Picker x:Name="pkProduto" Title="Selecione o produto"
+                    ItemDisplayBinding="{Binding NomeProduto}" />
+
+            <Label Text="Quantidade:" />
+            <Entry x:Name="txQuantidade" Placeholder="Ex: 2" Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button x:Name="btAdicionarItem" Text="Adicionar Item" Clicked="btAdicionarItem_Clicked" />
+                <Button x:Name="btRemoverItem" Text="Remover Item" Clicked="btRemoverItem_Clicked" />
+            </HorizontalStackLayout>
+
+            <CollectionView x:Name="lvItens"
+                            SelectionMode="Single"
+                            SelectionChanged="lvItens_SelectionChanged"
+                            HeightRequest="150">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,*,*" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding CodigoProduto, StringFormat='Produto {0}'}" />
+                            <Label Grid.Column="1" Text="{Binding Quantidade, StringFormat='Qtd: {0}'}" />
+                            <Label Grid.Column="2" Text="{Binding ValorParcial, StringFormat='{0:C2}'}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label x:Name="lbTotal" Text="Total: R$ 0,00" FontAttributes="Bold" FontSize="18" />
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button x:Name="btIncluir" Text="Registrar" Clicked="btIncluir_Clicked" />
+                <Button x:Name="btAlterar" Text="Alterar" Clicked="btAlterar_Clicked" />
+                <Button x:Name="btExcluir" Text="Excluir" Clicked="btExcluir_Clicked" />
+                <Button x:Name="btLimpar" Text="Limpar" Clicked="btLimpar_Clicked" />
+            </HorizontalStackLayout>
+
+            <Label Text="Compras registradas:" FontAttributes="Bold" />
+
+            <CollectionView x:Name="lvCompras"
+                            SelectionMode="Single"
+                            SelectionChanged="lvCompras_SelectionChanged"
+                            HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="60,*,*" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding CodigoCompra}" />
+                            <Label Grid.Column="1" Text="{Binding DataCompra, StringFormat='{0:dd/MM/yyyy}'}" />
+                            <Label Grid.Column="2" Text="{Binding ValorTotal, StringFormat='{0:C2}'}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

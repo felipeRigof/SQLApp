@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.View.ClientesPage"
+             Title="Cadastro de Clientes">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="10">
+
+            <Label Text="Código:" />
+            <Entry x:Name="txCodigo" IsReadOnly="True" Placeholder="Gerado automaticamente" />
+
+            <Label Text="Nome:" />
+            <Entry x:Name="txNome" Placeholder="Nome do cliente" />
+
+            <Label Text="RG:" />
+            <Entry x:Name="txRG" Placeholder="Somente números" Keyboard="Numeric" />
+
+            <Label Text="Telefone:" />
+            <Entry x:Name="txTelefone" Placeholder="Telefone" Keyboard="Telephone" />
+
+            <Label Text="Email:" />
+            <Entry x:Name="txEmail" Placeholder="Email" Keyboard="Email" />
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button x:Name="btIncluir" Text="Incluir" Clicked="btIncluir_Clicked" />
+                <Button x:Name="btAlterar" Text="Alterar" Clicked="btAlterar_Clicked" />
+                <Button x:Name="btExcluir" Text="Excluir" Clicked="btExcluir_Clicked" />
+                <Button x:Name="btLimpar" Text="Limpar" Clicked="btLimpar_Clicked" />
+            </HorizontalStackLayout>
+
+            <SearchBar x:Name="sbBusca" Placeholder="Buscar por nome..."
+                       TextChanged="sbBusca_TextChanged" />
+
+            <CollectionView x:Name="lvClientes"
+                            SelectionMode="Single"
+                            SelectionChanged="lvClientes_SelectionChanged"
+                            HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="50,*,*" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding CodigoCliente}" />
+                            <Label Grid.Column="1" Text="{Binding Nome}" />
+                            <Label Grid.Column="2" Text="{Binding Email}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

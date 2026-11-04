@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.View.ProdutosPage"
+             Title="Cadastro de Produtos">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="10">
+
+            <Label Text="Código:" />
+            <Entry x:Name="txCodigo" IsReadOnly="True" Placeholder="Gerado automaticamente" />
+
+            <Label Text="Nome:" />
+            <Entry x:Name="txNome" Placeholder="Nome do produto" />
+
+            <Label Text="Tipo:" />
+            <Entry x:Name="txTipo" Placeholder="Tipo do produto" />
+
+            <Label Text="Preço:" />
+            <Entry x:Name="txPreco" Placeholder="Ex: 12,50" Keyboard="Numeric" />
+
+            <Label Text="Quantidade em estoque:" />
+            <Entry x:Name="txQtdEstoque" Placeholder="Ex: 10" Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button x:Name="btIncluir" Text="Incluir" Clicked="btIncluir_Clicked" />
+                <Button x:Name="btAlterar" Text="Alterar" Clicked="btAlterar_Clicked" />
+                <Button x:Name="btExcluir" Text="Excluir" Clicked="btExcluir_Clicked" />
+                <Button x:Name="btLimpar" Text="Limpar" Clicked="btLimpar_Clicked" />
+            </HorizontalStackLayout>
+
+            <SearchBar x:Name="sbBusca" Placeholder="Buscar por nome..."
+                       TextChanged="sbBusca_TextChanged" />
+
+            <CollectionView x:Name="lvProdutos"
+                            SelectionMode="Single"
+                            SelectionChanged="lvProdutos_SelectionChanged"
+                            HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="50,*,*,*" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding CodigoProduto}" />
+                            <Label Grid.Column="1" Text="{Binding NomeProduto}" />
+                            <Label Grid.Column="2" Text="{Binding Preco}" />
+                            <Label Grid.Column="3" Text="{Binding QtdEstoque}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
